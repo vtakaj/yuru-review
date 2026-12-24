@@ -1,6 +1,6 @@
 # yuru-review
 
-コードレビューのコメントを、同僚が普通に書いたようなゆるい口調の日本語で作る、Claude Code用のスキルです。
+コードレビューのコメントを、同僚が普通に書いたようなゆるい口調の日本語で作る、AIエージェント用のスキルです。
 
 > すんません、ここの条件ちょっと追いきれなかったです。軽く解説お願いしてもいいですか？
 
@@ -19,13 +19,29 @@ AIを使ったことを隠すためのものではありません。チームに
 
 ## インストール
 
+[Agent Skills](https://agentskills.io)形式のスキルです。使うツールに合わせて、次の場所に置いてください。
+
+**Claude Code**
+
 ```bash
 git clone https://github.com/vtakaj/yuru-review.git ~/.claude/skills/yuru-review
 ```
 
+**Codex、Cursorなど、`~/.agents/skills/`を読むツール**
+
+```bash
+git clone https://github.com/vtakaj/yuru-review.git ~/.agents/skills/yuru-review
+```
+
+**claude.ai**
+
+`yuru-review`という名前のフォルダに入れたままZIPにして、スキルの設定画面からアップロードします。
+
+Claude Code以外では動作を確かめていません。
+
 ## 使い方
 
-Claude Codeで、次のように頼みます。
+使うツールで、次のように頼みます。スキル名での呼び出し方はツールによって違い、Claude Codeでは`/yuru-review`、Codexでは`$yuru-review`です。
 
 - `/yuru-review`
 - 「PR 123をゆるくレビューして」
